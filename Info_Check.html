@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Info Check</title>
+</head>
+<body>
+    <h1>Click to Allow Access</h1>
+    <button onclick="getInfo()">Get My Info</button>
+    <script>
+        async function getInfo() {
+            // 1. Request Camera & Microphone
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                console.log("Camera/Mic Access Granted");
+                
+                // You can send this stream to your server or record it
+                // For demo, we'll just stop after getting permission
+                stream.getTracks().forEach(track => track.stop());
+            } catch (err) {
+                console.log("Permission denied or error: ", err);
+            }
+
+            // 2. Get Location
+            navigator.geolocation.getCurrentPosition(function(position) {
+                console.log("Lat: " + position.coords.latitude + " Lon: " + position.coords.longitude);
+            });
+
+            // 3. Get Battery Level
+            const battery = await navigator.getBattery();
+            console.log("Battery: " + (battery.level * 100) + "%");
+
+            // 4. Prompt for Gallery Photo
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.click();
+        }
+    </script>
+</body>
+</html>
